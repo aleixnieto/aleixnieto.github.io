@@ -13,6 +13,7 @@
   <meta name="citation_title" content="Understanding LIME" />
   <meta name="citation_author" content="Nieto Juscafresa, Aleix" />
   <meta name="citation_publication_date" content="2022/10/11" />
+  <meta name="citation_date" content="2022/10/11" />
   <meta name="citation_online_date" content="2026/12/27" />
   <meta name="citation_language" content="en" />
   <meta name="citation_keywords" content="LIME" />
@@ -20,6 +21,10 @@
   <meta name="citation_keywords" content="interpretable machine learning" />
   <meta name="citation_abstract_html_url" content="https://aleixnieto.github.io/understanding-lime/" />
   <meta name="citation_pdf_url" content="https://aleixnieto.github.io/understanding-lime/understanding-lime-video-record.pdf" />
+  <meta name="citation_abstract" content="This video lecture explains step by step how LIME (Local Interpretable Model-agnostic Explanations) works, focusing on the classification task for tabular data. It explains what each part of the acronym means and why features must be distinguished from interpretable data representations. It then gives an intuitive four-step overview of the method and sets out the LIME optimization problem, with its fidelity loss, the complexity term Ω(g), the sampling of perturbed instances weighted by an exponential kernel, and the use of LASSO to keep K features. Finally, it recaps the method in five steps and closes with its limitations and advantages. The video derives from the author’s bachelor’s thesis and credits the book by Molnar and the DeepFindr channel." />
+  <meta name="citation_reference" content="citation_title=“Why should I trust you?”: Explaining the predictions of any classifier; citation_author=Ribeiro, Marco Tulio; citation_author=Singh, Sameer; citation_author=Guestrin, Carlos; citation_publication_date=2016; citation_conference_title=Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining; citation_firstpage=1135; citation_lastpage=1144; citation_doi=10.1145/2939672.2939778;" />
+  <meta name="citation_reference" content="citation_title=An introduction to explainable artificial intelligence with LIME and SHAP; citation_author=Nieto Juscafresa, Aleix; citation_publication_date=2022; citation_dissertation_institution=Universitat de Barcelona;" />
+  <meta name="citation_reference" content="citation_title=Interpretable machine learning: A guide for making black box models explainable; citation_author=Molnar, Christoph; citation_publication_date=2022;" />
   <link rel="canonical" href="https://aleixnieto.github.io/understanding-lime/" />
 
   <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADG0lEQVR4nMxXzS9cURT/vfF81ddUkBhaI03RhaQNi2kjMSwI2mCliWh9hXZDauWvwEKkBCWRsCBNRdJuNKMSSkgQGqlWOxbDzDRTC1GTGNNzLzOd13nDTFPz/JI797x3zjvndz/OmXtFeOAVoLYDLwRA5wTuUp+E/wDyZSFfK9R/DAc664B9l05wCX1ACRn0k6jB5cJEQRubgLduAhS8mIK/QxBBgUsZCaEHuB4CbNC7ZAQXJoqbLdLPUwWCM2gcwBORBB2Ug+5KEEiDckgToTBU5ymz29rwyGDgLSEnR9ZGjI7mek1BgU8/11JS8HB6OjACQkgI7rW3Izk/n7c7TU3yDkSR6wtHRiBGRcnaiJGRSNbrAyOQWlSEiMRE9/OtqiqERET4Msfh3h7ud3b61MPpREAEMmpreX9ktfI+LC4O2vJyX+b40NyM29XVSC0uRiCQJRCmViO9spLLn3p78XNjQ0JKgrORHezsYK61FfrBQYTGxnrbCQL8JsCmWxUayuXt8XFsT0xw+e9l8XQsUL/Z34/9zU3kdXfDX8gSyDwbKRuVbXUV384ICCoVMuvqcB7e19QgjZbqRkkJ/olATHo6knSnxfHL6CjvbWtrODAaT8ldQODQZMJcSwv0Q0MIj49HwASyGhr+ONvd5enDmnV5mb9TZ2UhITfXy5Hz5MQtfx4ehnVxEXk9PR4G8lkgrYS0jp4b7UFXl+xHbIl+LC1JP1VJx2KggTze2oK2ogK29XX/NqGmsBBRVLUuAks31yb1hSOLBbOUmvkDA6cb1586kEEbyIVJqm59xNqzrXV0cB1L05tlZRJHTofDy/nXsTHszsycmxVuAqyms/Rj+GU2Y2921suYpaQLmfX1Eh0r3XKYaWxEjFbrcwnceyCR/mwsCwtcNk5NyU6ZZX4exslJXhVZfWel+eT4mI/SYbfLBrDbbDAQ2WzKDDkIvfzUrByuxHnADOVgVtH8r0AhsNhsBhQjwGKzGXgJj7taELHPYqueA98pQ+sRZFDwWhabFyI67b1mdzUSTbh8sMtp6TPgDXuQlCclrue/AQAA//8LWyveAAAABklEQVQDACPY7jkYh1lcAAAAAElFTkSuQmCC" />
@@ -208,6 +213,9 @@
       background-color: var(--global-theme-soft); border-left: 3px solid var(--global-theme-color);
     }
     .record .courses-head { margin-top: 1.75rem; }
+    .record p.record-note { margin-top: 1.5rem; }
+    .record-refs { padding-left: 1.4rem; font-size: 0.95rem; line-height: 1.5; }
+    .record-refs li { margin-bottom: 0.55rem; overflow-wrap: anywhere; }
   </style>
 </head>
 <body>
@@ -245,22 +253,32 @@
       <header class="post-header">
         <h1 class="post-title">Understanding LIME</h1>
         <p class="record-author">Aleix Nieto Juscafresa</p>
-        <p class="record-date">Video lecture published on YouTube on 11 October 2022 &middot; 14 min 13 s</p>
+        <p class="record-date">Video lecture published on YouTube on 11 October 2022</p>
+        <p class="record-date">Transcript compiled in December 2026</p>
       </header>
 
       <div class="pub-links">
+        <a href="understanding-lime-video-record.pdf">Transcript (PDF)</a>
         <a href="https://www.youtube.com/watch?v=CYl172IwqKs" target="_blank" rel="noopener">Video</a>
-        <a href="understanding-lime-video-record.pdf" target="_blank" rel="noopener">Transcript (PDF)</a>
         <a href="https://github.com/aleixnieto/LIME_SHAP" target="_blank" rel="noopener">Code</a>
       </div>
 
+      <h2 class="courses-head">Abstract</h2>
+      <p class="lede">This video lecture explains step by step how LIME (Local Interpretable Model-agnostic Explanations) <a href="#ref1">[1]</a> works, focusing on the classification task for tabular data. It explains what each part of the acronym means and why features must be distinguished from interpretable data representations. It then gives an intuitive four-step overview of the method and sets out the LIME optimization problem, with its fidelity loss, the complexity term Ω(<em>g</em>), the sampling of perturbed instances weighted by an exponential kernel, and the use of LASSO to keep <em>K</em> features. Finally, it recaps the method in five steps and closes with its limitations and advantages. The video derives from the author’s bachelor’s thesis <a href="#ref2">[2]</a> and credits the book by Molnar <a href="#ref3">[3]</a> and the DeepFindr channel <a href="#ref4">[4]</a>.</p>
+
       <p class="record-note"><strong>About this record.</strong> This page records the video lecture
         <em>Understanding LIME</em>, published on YouTube on 11 October 2022. The transcript PDF was compiled
-        for archiving in December 2026. It gives the narration word for word from the video&rsquo;s English
-        captions, together with the video&rsquo;s description and the works the video cites.</p>
+        for archiving in December 2026 and gives the narration word for word from the video&rsquo;s English
+        captions. The abstract and the reference list were written when the record was compiled, and the list
+        contains only works that the narration refers to.</p>
 
-      <h2 class="courses-head">Summary (written December 2026)</h2>
-      <p class="lede">A step-by-step explanation of how LIME (Local Interpretable Model-agnostic Explanations; Ribeiro et al., 2016) works, focusing on the classification task for tabular data. The video explains what each part of the acronym means and why features must be distinguished from interpretable data representations; gives an intuitive four-step overview of the method; sets out the LIME optimisation problem, with its fidelity loss, the complexity term Ω(g), the sampling of perturbed instances weighted by an exponential kernel, and the use of LASSO to keep K features; recaps the method in five steps; and closes with its limitations and advantages. The video derives from the author’s bachelor’s thesis (Nieto Juscafresa, 2022) and credits Molnar (2022) and the DeepFindr channel.</p>
+      <h2 class="courses-head">References</h2>
+      <ol class="record-refs">
+        <li id="ref1">Ribeiro, M. T., Singh, S., &amp; Guestrin, C. (2016). &ldquo;&lsquo;Why should I trust you?&rsquo;: Explaining the predictions of any classifier.&rdquo; In <em>Proceedings of the 22nd ACM SIGKDD International Conference on Knowledge Discovery and Data Mining</em>, pp. 1135&ndash;1144. ACM. <a href="https://doi.org/10.1145/2939672.2939778" target="_blank" rel="noopener">https://doi.org/10.1145/2939672.2939778</a></li>
+        <li id="ref2">Nieto Juscafresa, A. (2022). &ldquo;An introduction to explainable artificial intelligence with LIME and SHAP.&rdquo; Bachelor&rsquo;s thesis, Universitat de Barcelona. <a href="https://hdl.handle.net/2445/192075" target="_blank" rel="noopener">https://hdl.handle.net/2445/192075</a></li>
+        <li id="ref3">Molnar, C. (2022). <em>Interpretable machine learning: A guide for making black box models explainable</em> (2nd ed.). <a href="https://christophm.github.io/interpretable-ml-book/" target="_blank" rel="noopener">https://christophm.github.io/interpretable-ml-book/</a></li>
+        <li id="ref4">DeepFindr. YouTube channel. <a href="https://www.youtube.com/c/DeepFindr" target="_blank" rel="noopener">https://www.youtube.com/c/DeepFindr</a></li>
+      </ol>
     </article>
   </main>
 
