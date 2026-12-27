@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+  <meta name="author" content="Aleix Nieto Juscafresa" />
+  <meta name="description" content="Transcript and record of the video lecture Understanding LIME, published on YouTube on 11 October 2022. Transcript compiled in December 2026." />
+  <meta name="color-scheme" content="light dark" />
+  <title>Understanding LIME &middot; Aleix Nieto Juscafresa</title>
+
+  <!-- Google Scholar (Highwire Press) tags. citation_publication_date is the video's YouTube date;
+       citation_online_date is the day this record went online. -->
+  <meta name="citation_title" content="Understanding LIME" />
+  <meta name="citation_author" content="Nieto Juscafresa, Aleix" />
+  <meta name="citation_publication_date" content="2022/10/11" />
+  <meta name="citation_online_date" content="2026/12/27" />
+  <meta name="citation_language" content="en" />
+  <meta name="citation_keywords" content="LIME" />
+  <meta name="citation_keywords" content="explainable artificial intelligence" />
+  <meta name="citation_keywords" content="interpretable machine learning" />
+  <meta name="citation_abstract_html_url" content="https://aleixnieto.github.io/understanding-lime/" />
+  <meta name="citation_pdf_url" content="https://aleixnieto.github.io/understanding-lime/understanding-lime-video-record.pdf" />
+  <link rel="canonical" href="https://aleixnieto.github.io/understanding-lime/" />
+
+  <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADG0lEQVR4nMxXzS9cURT/vfF81ddUkBhaI03RhaQNi2kjMSwI2mCliWh9hXZDauWvwEKkBCWRsCBNRdJuNKMSSkgQGqlWOxbDzDRTC1GTGNNzLzOd13nDTFPz/JI797x3zjvndz/OmXtFeOAVoLYDLwRA5wTuUp+E/wDyZSFfK9R/DAc664B9l05wCX1ACRn0k6jB5cJEQRubgLduAhS8mIK/QxBBgUsZCaEHuB4CbNC7ZAQXJoqbLdLPUwWCM2gcwBORBB2Ug+5KEEiDckgToTBU5ymz29rwyGDgLSEnR9ZGjI7mek1BgU8/11JS8HB6OjACQkgI7rW3Izk/n7c7TU3yDkSR6wtHRiBGRcnaiJGRSNbrAyOQWlSEiMRE9/OtqiqERET4Msfh3h7ud3b61MPpREAEMmpreX9ktfI+LC4O2vJyX+b40NyM29XVSC0uRiCQJRCmViO9spLLn3p78XNjQ0JKgrORHezsYK61FfrBQYTGxnrbCQL8JsCmWxUayuXt8XFsT0xw+e9l8XQsUL/Z34/9zU3kdXfDX8gSyDwbKRuVbXUV384ICCoVMuvqcB7e19QgjZbqRkkJ/olATHo6knSnxfHL6CjvbWtrODAaT8ldQODQZMJcSwv0Q0MIj49HwASyGhr+ONvd5enDmnV5mb9TZ2UhITfXy5Hz5MQtfx4ehnVxEXk9PR4G8lkgrYS0jp4b7UFXl+xHbIl+LC1JP1VJx2KggTze2oK2ogK29XX/NqGmsBBRVLUuAks31yb1hSOLBbOUmvkDA6cb1586kEEbyIVJqm59xNqzrXV0cB1L05tlZRJHTofDy/nXsTHszsycmxVuAqyms/Rj+GU2Y2921suYpaQLmfX1Eh0r3XKYaWxEjFbrcwnceyCR/mwsCwtcNk5NyU6ZZX4exslJXhVZfWel+eT4mI/SYbfLBrDbbDAQ2WzKDDkIvfzUrByuxHnADOVgVtH8r0AhsNhsBhQjwGKzGXgJj7taELHPYqueA98pQ+sRZFDwWhabFyI67b1mdzUSTbh8sMtp6TPgDXuQlCclrue/AQAA//8LWyveAAAABklEQVQDACPY7jkYh1lcAAAAAElFTkSuQmCC" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0naHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmcnIHZpZXdCb3g9JzAgMCA2NCA2NCc+PHJlY3Qgd2lkdGg9JzY0JyBoZWlnaHQ9JzY0JyByeD0nMTQnIGZpbGw9JyM5OTAwMDAnLz48cGF0aCBmaWxsPScjZmZmJyBkPSdNMjQuNDIgNDUuNSAyMi41NSAzOS44MUgxMi44NUwxMC45OCA0NS41SDUuMDZMMTUuMDkgMTguNUgyMC4yN0wzMC4zNSA0NS41Wk0yMS4xMiAzNS40NSAxNy42OSAyNS4wNSAxNC4yOCAzNS40NVpNNTMuOTggMTguNVY0NS41SDUxLjY4TDM2LjE4IDIyLjQzVjQ1LjVIMzMuODhWMTguNUgzNi4xOEw1MS43MiA0MS41NVYxOC41WicvPjwvc3ZnPg==" />
+
+  <!-- Light/dark theme, shared by every page of the site -->
+  <script src="../theme.js"></script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* Same look as index.html: the blocks below are copied from it unchanged. */
+
+    /* ---------- Theme ---------- */
+    :root {
+      color-scheme: light;
+      --global-bg-color: #ffffff;
+      --global-text-color: #000000;
+      --global-text-color-light: #828282;
+      --global-theme-color: #990000;
+      --global-hover-color: #990000;
+      --global-divider-color: rgba(0, 0, 0, 0.1);
+      --global-text-color-soft: #666666;
+      --global-line-strong: rgba(0, 0, 0, 0.18);
+      --global-theme-soft: rgba(153, 0, 0, 0.07);
+      --global-table-text-color: #212529;
+      --global-back-to-top-bg-color: rgba(0, 0, 0, 0.4);
+      --global-back-to-top-text-color: #ffffff;
+    }
+    html[data-theme="dark"] {
+      color-scheme: dark;
+      --global-bg-color: #1c1c1d;
+      --global-text-color: #e8e8e8;
+      --global-text-color-light: #828282;
+      --global-theme-color: #e08585;
+      --global-hover-color: #e08585;
+      --global-divider-color: #424246;
+      --global-text-color-soft: #a8a8a8;
+      --global-line-strong: #4a4a50;
+      --global-theme-soft: rgba(224, 133, 133, 0.13);
+      --global-table-text-color: #ffffff;
+      --global-back-to-top-bg-color: rgba(255, 255, 255, 0.5);
+      --global-back-to-top-text-color: #000000;
+    }
+    /* Short color fade while switching theme (colors only, so nothing moves) */
+    html.theme-transition, html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after {
+      transition: color 300ms ease, background-color 300ms ease, border-color 300ms ease, fill 300ms ease, box-shadow 300ms ease !important;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html.theme-transition, html.theme-transition *, html.theme-transition *::before, html.theme-transition *::after { transition: none !important; }
+    }
+
+    /* ---------- Base ---------- */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { line-height: 1.15; -webkit-text-size-adjust: 100%; }
+    body {
+      margin: 0; padding: 57px 0 2.5rem;
+      font-family: Roboto, sans-serif; font-size: 1rem; font-weight: 300; line-height: 1.5;
+      color: var(--global-text-color); background-color: var(--global-bg-color); text-align: left;
+    }
+    h1, h2, h3 { margin-top: 0; margin-bottom: 0.5rem; font-weight: 300; line-height: 1.2; }
+    h1 { font-size: 2.25rem; }
+    h2 { font-size: 2rem; }
+    h3 { font-size: 1.75rem; }
+    p { margin-top: 0; margin-bottom: 1rem; }
+    ol, ul { margin-top: 0; margin-bottom: 1rem; }
+    figure { margin: 0 0 1rem; }
+    img { vertical-align: middle; border-style: none; }
+    svg { overflow: hidden; vertical-align: middle; }
+    table { border-collapse: collapse; }
+    th { text-align: inherit; text-align: -webkit-match-parent; }
+    button { margin: 0; font-family: inherit; font-size: inherit; line-height: inherit; border-radius: 0; text-transform: none; overflow: visible; }
+    button:not(:disabled) { cursor: pointer; }
+
+    p, h1, h2, h3, em, div, li, span, strong { color: var(--global-text-color); }
+    a b, a em, a i, a strong { color: inherit; }
+    a { color: var(--global-theme-color); text-decoration: none; background-color: transparent; }
+    a:hover { color: var(--global-hover-color); text-decoration: underline; }
+
+    .container { width: 100%; max-width: 930px; padding-right: 15px; padding-left: 15px; margin-right: auto; margin-left: auto; }
+    .mt-5 { margin-top: 2rem !important; }
+    .font-weight-bold { font-weight: 700 !important; }
+    .font-weight-lighter { font-weight: lighter !important; }
+    .float-right { float: right !important; }
+    .clearfix::after { display: block; clear: both; content: ""; }
+    .img-fluid { max-width: 100%; height: auto; }
+    .rounded { border-radius: 0.25rem !important; }
+    .z-depth-1 { box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12) !important; }
+
+    /* ---------- Navigation ---------- */
+    .navbar {
+      position: fixed; top: 0; right: 0; left: 0; z-index: 1030;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      padding: 0.5rem 1rem;
+      background-color: var(--global-bg-color);
+      border-bottom: 1px solid var(--global-divider-color);
+      opacity: 0.95;
+    }
+    .navbar > .container { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
+    .navbar-brand {
+      display: inline-block; padding-top: 0.3125rem; padding-bottom: 0.3125rem; margin-right: 1rem;
+      font-size: 1.25rem; line-height: inherit; white-space: nowrap; color: var(--global-text-color);
+    }
+    .navbar-brand:hover { color: var(--global-text-color); text-decoration: none; }
+    .navbar-brand[hidden] { display: none; }
+
+    .navbar-toggler {
+      margin-left: auto; padding: 0.25rem 0.75rem; font-size: 1.25rem; line-height: 1;
+      color: rgba(0, 0, 0, 0.5); background-color: transparent;
+      border: 1px solid rgba(0, 0, 0, 0.1); border-radius: 0.25rem;
+    }
+    .navbar-toggler .icon-bar {
+      display: block; width: 22px; height: 2px; margin-bottom: 4px; border-radius: 1px;
+      background-color: var(--global-text-color); transition: all 0.2s;
+    }
+    .navbar-toggler .top-bar { transform: rotate(45deg); transform-origin: 10% 10%; }
+    .navbar-toggler .middle-bar { opacity: 0; }
+    .navbar-toggler .bottom-bar { transform: rotate(-45deg); transform-origin: 10% 90%; }
+    .navbar-toggler.collapsed .top-bar { transform: rotate(0); }
+    .navbar-toggler.collapsed .middle-bar { opacity: 1; }
+    .navbar-toggler.collapsed .bottom-bar { transform: rotate(0); }
+
+    .navbar-collapse { flex-basis: 100%; flex-grow: 1; align-items: center; text-align: right; }
+    .navbar-collapse:not(.show) { display: none; }
+    .navbar-nav { display: flex; flex-direction: column; flex-wrap: nowrap; margin: 0 0 0 auto; padding-left: 0; list-style: none; }
+    .navbar-nav .nav-link { display: block; padding: 0.5rem 0; color: var(--global-text-color); }
+    .navbar-nav .nav-link:hover { color: var(--global-hover-color); text-decoration: none; }
+    .navbar-nav .nav-item.active > .nav-link { font-weight: bolder; color: var(--global-theme-color); }
+
+    #light-toggle {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 2rem; height: 2rem; padding: 0; border: 0;
+      color: var(--global-text-color); background-color: inherit;
+    }
+    #light-toggle:hover { color: var(--global-hover-color); }
+    /* Two states: the moon (go dark) is shown in light mode, the sun (go light) in dark mode */
+    #light-toggle svg { display: none; height: 1em; width: 1em; fill: currentColor; overflow: visible; }
+    #light-toggle svg.icon-sun { width: 1.125em; }
+    html:not([data-theme="dark"]) #light-toggle .icon-moon,
+    html[data-theme="dark"] #light-toggle .icon-sun { display: block; }
+    html:not([data-theme]) .toggle-container { display: none; }
+
+    @media (min-width: 576px) {
+      .navbar { flex-flow: row nowrap; justify-content: flex-start; }
+      .navbar > .container { flex-wrap: nowrap; }
+      .navbar-toggler { display: none; }
+      .navbar-collapse { display: flex !important; flex-basis: auto; }
+      .navbar-nav { flex-direction: row; }
+      .navbar-nav .nav-link { padding-right: 0.5rem; padding-left: 0.5rem; }
+      #light-toggle { transform: translateY(4px); }
+    }
+    @media (max-width: 575.98px) {
+      .navbar > .container { padding-right: 0; padding-left: 0; }
+    }
+
+    
+    /* Text blocks, link pills and small headings (as on the main page) */
+    .bio p, .lede {
+      text-align: justify; text-align-last: left;
+      -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3;
+    }
+    @media (max-width: 575.98px) { .bio p, .lede { text-align: left; } }
+    .pub-links { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 10px; }
+.pub-links a {
+      padding: 3px 14px; font-size: 0.81rem; font-weight: 500; line-height: 1.5;
+      color: var(--global-theme-color); border: 1px solid var(--global-line-strong); border-radius: 999px;
+      transition: color 0.15s ease, border-color 0.15s ease, background-color 0.15s ease, transform 0.18s ease;
+    }
+.pub-links a:hover { border-color: var(--global-theme-color); background-color: var(--global-theme-soft); text-decoration: none; transform: translateY(-1px); }
+
+    .courses-head {
+      margin: 1.5rem 0 0.6rem; font-size: 0.76rem; font-weight: 500; line-height: 1.5;
+      letter-spacing: 0.14em; text-transform: uppercase; color: var(--global-text-color-light);
+    }
+
+    /* ---------- This page ---------- */
+    .record { max-width: 760px; }
+    .record .post-title { margin-bottom: 0.35rem; }
+    .record p.record-author { margin-bottom: 0.15rem; font-size: 1.15rem; font-weight: 400; }
+    .record p.record-date { margin-bottom: 0; color: var(--global-text-color-soft); }
+    .record .pub-links { margin: 0.9rem 0 1.6rem; }
+    .record p.record-note {
+      padding: 0.75rem 1rem; font-size: 0.93rem; line-height: 1.5;
+      background-color: var(--global-theme-soft); border-left: 3px solid var(--global-theme-color);
+    }
+    .record .courses-head { margin-top: 1.75rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav id="navbar" class="navbar" aria-label="Primary">
+      <div class="container">
+        <a class="navbar-brand font-weight-lighter" href="../#about"><span class="font-weight-bold">Aleix</span> Nieto Juscafresa</a>
+
+        <button class="navbar-toggler collapsed" type="button" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+          <span class="icon-bar top-bar"></span>
+          <span class="icon-bar middle-bar"></span>
+          <span class="icon-bar bottom-bar"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav">
+            <li class="nav-item"><a class="nav-link" href="../#about">about</a></li>
+            <li class="nav-item"><a class="nav-link" href="../#news">news</a></li>
+            <li class="nav-item"><a class="nav-link" href="../#publications">publications</a></li>
+            <li class="nav-item active"><a class="nav-link" href="../#teaching">teaching</a></li>
+            <li class="toggle-container">
+              <button id="light-toggle" type="button" title="Switch to dark theme" aria-label="Switch to dark theme">
+                <svg class="icon-moon" viewBox="0 0 512 512" aria-hidden="true"><path d="M256 0C114.6 0 0 114.6 0 256S114.6 512 256 512c68.8 0 131.3-27.2 177.3-71.4 7.3-7 9.4-17.9 5.3-27.1s-13.7-14.9-23.8-14.1c-4.9 .4-9.8 .6-14.8 .6-101.6 0-184-82.4-184-184 0-72.1 41.5-134.6 102.1-164.8 9.1-4.5 14.3-14.3 13.1-24.4S322.6 8.5 312.7 6.3C294.4 2.2 275.4 0 256 0z" /></svg>
+                <svg class="icon-sun" viewBox="0 0 576 512" aria-hidden="true"><path d="M288-32c8.4 0 16.3 4.4 20.6 11.7L364.1 72.3 468.9 46c8.2-2 16.9 .4 22.8 6.3S500 67 498 75.1l-26.3 104.7 92.7 55.5c7.2 4.3 11.7 12.2 11.7 20.6s-4.4 16.3-11.7 20.6L471.7 332.1 498 436.8c2 8.2-.4 16.9-6.3 22.8S477 468 468.9 466l-104.7-26.3-55.5 92.7c-4.3 7.2-12.2 11.7-20.6 11.7s-16.3-4.4-20.6-11.7L211.9 439.7 107.2 466c-8.2 2-16.8-.4-22.8-6.3S76 445 78 436.8l26.2-104.7-92.6-55.5C4.4 272.2 0 264.4 0 256s4.4-16.3 11.7-20.6L104.3 179.9 78 75.1c-2-8.2 .3-16.8 6.3-22.8S99 44 107.2 46l104.7 26.2 55.5-92.6 1.8-2.6c4.5-5.7 11.4-9.1 18.8-9.1zm0 144a144 144 0 1 0 0 288 144 144 0 1 0 0-288zm0 240a96 96 0 1 1 0-192 96 96 0 1 1 0 192z" /></svg>
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main class="container mt-5" role="main">
+    <article class="record">
+      <header class="post-header">
+        <h1 class="post-title">Understanding LIME</h1>
+        <p class="record-author">Aleix Nieto Juscafresa</p>
+        <p class="record-date">Video lecture published on YouTube on 11 October 2022 &middot; 14 min 13 s</p>
+      </header>
+
+      <div class="pub-links">
+        <a href="https://www.youtube.com/watch?v=CYl172IwqKs" target="_blank" rel="noopener">Video</a>
+        <a href="understanding-lime-video-record.pdf" target="_blank" rel="noopener">Transcript (PDF)</a>
+        <a href="https://github.com/aleixnieto/LIME_SHAP" target="_blank" rel="noopener">Code</a>
+      </div>
+
+      <p class="record-note"><strong>About this record.</strong> This page records the video lecture
+        <em>Understanding LIME</em>, published on YouTube on 11 October 2022. The transcript PDF was compiled
+        for archiving in December 2026. It gives the narration word for word from the video&rsquo;s English
+        captions, together with the video&rsquo;s description and the works the video cites.</p>
+
+      <h2 class="courses-head">Summary (written December 2026)</h2>
+      <p class="lede">A step-by-step explanation of how LIME (Local Interpretable Model-agnostic Explanations; Ribeiro et al., 2016) works, focusing on the classification task for tabular data. The video explains what each part of the acronym means and why features must be distinguished from interpretable data representations; gives an intuitive four-step overview of the method; sets out the LIME optimisation problem, with its fidelity loss, the complexity term Ω(g), the sampling of perturbed instances weighted by an exponential kernel, and the use of LASSO to keep K features; recaps the method in five steps; and closes with its limitations and advantages. The video derives from the author’s bachelor’s thesis (Nieto Juscafresa, 2022) and credits Molnar (2022) and the DeepFindr channel.</p>
+    </article>
+  </main>
+
+  <script>
+    (function () {
+      /* Mobile menu */
+      var toggler = document.querySelector(".navbar-toggler");
+      var menu = document.getElementById("navbarNav");
+      toggler.addEventListener("click", function () {
+        var open = !menu.classList.contains("show");
+        menu.classList.toggle("show", open);
+        toggler.classList.toggle("collapsed", !open);
+        toggler.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+
+      /* Theme toggle (logic in theme.js) */
+      var themeButton = document.getElementById("light-toggle");
+      if (window.siteTheme) {
+        themeButton.addEventListener("click", function () { window.siteTheme.toggle(); });
+        window.siteTheme.onChange(function (theme) {
+          var label = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
+          themeButton.title = label;
+          themeButton.setAttribute("aria-label", label);
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
