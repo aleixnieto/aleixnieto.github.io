@@ -93,7 +93,6 @@
     .mt-5 { margin-top: 2rem !important; }
     .font-weight-bold { font-weight: 700 !important; }
     .font-weight-lighter { font-weight: lighter !important; }
-    .float-right { float: right !important; }
     .clearfix::after { display: block; clear: both; content: ""; }
     .img-fluid { max-width: 100%; height: auto; }
     .rounded { border-radius: 0.25rem !important; }
@@ -217,14 +216,23 @@
     /* About */
     .profile { width: 100%; }
     .profile img { width: 100%; }
-    .profile.float-right { margin-left: 1rem; }
-    @media (min-width: 576px) { .profile { width: 30%; } }
+    /* The photo sits on the line grid of the text beside it. Its top is level with the capitals of
+       the first line (0.35rem below the top of the line) and its bottom with the baseline of the
+       tenth line, which is where the second paragraph ends at full width. */
+    @media (min-width: 576px) {
+      .profile { float: left; width: 15.21875rem; margin: 0.35rem 1.875rem 0 0; }
+      .profile figure { margin: 0; }
+      .profile img { display: block; height: 15.21875rem; object-fit: cover; }
+    }
+    /* Here the photo ends inside the first paragraph, so it is one paragraph gap (1rem) shorter */
+    @media (min-width: 576px) and (max-width: 647.98px) { .profile img { height: 14.21875rem; } }
 
     .bio p, .lede {
       text-align: justify; text-align-last: left;
       -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 7 3 3;
     }
     @media (max-width: 575.98px) { .bio p, .lede { text-align: left; } }
+    @media (min-width: 768px) { .bio p { -webkit-hyphens: manual; hyphens: manual; } }
 
     .social { text-align: center; }
     .social .contact-icons { font-size: 4rem; }
@@ -368,7 +376,7 @@
       </header>
 
       <article>
-        <div class="profile float-right">
+        <div class="profile">
           <figure>
             <img class="img-fluid z-depth-1 rounded" src="squared.jpg" alt="Aleix Nieto Juscafresa" />
           </figure>
@@ -382,16 +390,17 @@
             <a href="https://www.uu.se/kontakt-och-organisation/personal?query=N20-971" target="_blank" rel="noopener">Jens Sjölund</a>.
             I am also a WASP PhD student in the
             <a href="https://wasp-sweden.org/graduate-school/" target="_blank" rel="noopener">WASP Graduate School</a>
-            (ML/X track, 2026 cohort). My research focuses on machine learning for breast cancer.
+            (ML/X track, 2026 cohort). My research focuses on machine learning for breast cancer as part of
+            <a href="https://aid4bc.org/" target="_blank" rel="noopener">AID4BC</a>,
+            a joint WASP/DDLS NEST project funded by the Knut and Alice Wallenberg Foundation.
           </p>
           <p>
             I hold a BSc in Mathematics from the
             <a href="https://www.ub.edu/" target="_blank" rel="noopener">University of Barcelona</a>,
             with a minor in Statistics, and an MSc in Data Science (Machine Learning and Statistics)
             from Uppsala University. For my master&rsquo;s thesis I developed graph neural network-based
-            preconditioners to accelerate the GMRES algorithm &mdash; work I later continued as a research
-            assistant in the same group, leading to a publication at the Northern Lights Deep Learning
-            Conference (NLDL).
+            preconditioners to accelerate the GMRES algorithm. I continued this work as a research
+            assistant in the same group, and I am currently working on it in my PhD.
           </p>
           <p>
             Before starting my PhD, I spent a year at
